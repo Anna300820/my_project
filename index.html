@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ ЗАГЛУШКА: Заголовок вкладки браузера -->
+  <title>Аня — Личный сайт</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       🎨 РОЗОВАЯ ПАЛИТРА ДЛЯ АНИ (можно менять цвета здесь)
+    ═══════════════════════════════════════════════════════ */
+    :root {
+      --bg: #fff5f9;
+      --bg-soft: #ffeaf3;
+      --card: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(236, 72, 153, 0.18);
+      --pink-main: #ec4899;
+      --pink-bright: #f43f8e;
+      --pink-soft: #fbcfe8;
+      --pink-deep: #9d174d;
+      --text: #3b172c;
+      --muted: #7c4d68;
+      --shadow: 0 18px 45px rgba(219, 39, 119, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Фоновые плавающие градиенты и канвас со звёздочками/лепестками */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 420px;
+      height: 420px;
+      background: #fbcfe8;
+      top: -100px;
+      left: -80px;
+    }
+
+    .blob-2 {
+      width: 380px;
+      height: 380px;
+      background: #f9a8d4;
+      bottom: -80px;
+      right: -80px;
+      animation-delay: -5s;
+    }
+
+    .blob-3 {
+      width: 280px;
+      height: 280px;
+      background: #fde68a;
+      opacity: 0.32;
+      top: 45%;
+      left: 55%;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatBlob {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.1); }
+    }
+
+    #sparklesCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Навигация */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      max-width: 1020px;
+      margin: 14px auto 0;
+      padding: 0 18px;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 22px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(236, 72, 153, 0.08);
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--pink-deep);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-main), #fb7185);
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.5); }
+      50% { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(236, 72, 153, 0); }
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--pink-main);
+      transform: translateY(-1px);
+    }
+
+    /* Общий контейнер */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 18px 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+    }
+
+    /* Hero секция */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      padding-top: 24px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--card-border);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(236, 72, 153, 0.08);
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+
+    .gradient-name {
+      background: linear-gradient(120deg, #db2777, #ec4899, #fb7185, #db2777);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 5s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 220% center; }
+    }
+
+    .hero p {
+      font-size: 1.07rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-main), var(--pink-bright));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.32);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(236, 72, 153, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--pink-deep);
+      border: 1.5px solid var(--card-border);
+    }
+
+    .btn-outline:hover {
+      background: #fff;
+      transform: translateY(-3px);
+    }
+
+    /* Карточка-аватар справа */
+    .avatar-card {
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      animation: floatCard 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-10px); }
+    }
+
+    .avatar-circle {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbcfe8, #f472b6);
+      display: grid;
+      place-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 4rem;
+      font-weight: 800;
+      color: #fff;
+      border: 5px solid #fff;
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.25);
+      overflow: hidden;
+    }
+
+    /* Если захочешь поставить фото вместо буквы, раскомментируй img в HTML */
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .avatar-card span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .mini-tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .tag {
+      background: var(--bg-soft);
+      color: var(--pink-deep);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Бегущая лента */
+    .ribbon {
+      overflow: hidden;
+      background: linear-gradient(90deg, #ec4899, #f472b6, #fb7185);
+      color: #fff;
+      padding: 12px 0;
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.22);
+    }
+
+    .ribbon-track {
+      display: flex;
+      width: max-content;
+      gap: 32px;
+      animation: marquee 20s linear infinite;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Заголовки секций */
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pink-main);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 800;
+    }
+
+    /* Стеклянные карточки */
+    .glass-box {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 48px rgba(219, 39, 119, 0.17);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-item {
+      background: #fff;
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--pink-main);
+      display: block;
+    }
+
+    .stat-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Навыки / Интересы */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f472b6, #ec4899);
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Проекты */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-badge {
+      align-self: flex-start;
+      background: var(--bg-soft);
+      color: var(--pink-deep);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .project-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .project-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .project-link {
+      color: var(--pink-main);
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Контакты */
+    .contact-box {
+      text-align: center;
+      padding: 36px 24px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(251, 207, 232, 0.45));
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 480px;
+      margin: 8px auto 22px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Анимация появления при прокрутке */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .hero, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-bar {
+        flex-direction: column;
+        border-radius: 22px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <canvas id="sparklesCanvas"></canvas>
+
+  <!-- ═══ НАВИГАЦИЯ ═══ -->
+  <header>
+    <div class="nav-bar">
+      <!-- ✏️ ЗАГЛУШКА: Имя в логотипе -->
+      <a href="#" class="logo"><span class="logo-dot"></span> АНЯ.SPACE</a>
+      <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ═══ ГЛАВНЫЙ ЭКРАН (HERO) ═══ -->
+    <section class="hero">
+      <div class="reveal visible">
+        <!-- ✏️ ЗАГЛУШКА: Статус -->
+        <div class="status-pill">🌸 Открыта новым идеям и проектам</div>
+
+        <!-- ✏️ ЗАГЛУШКА: Приветствие и имя -->
+        <h1>Привет! Я <span class="gradient-name">Аня</span> ✨</h1>
+
+        <!-- ✏️ ЗАГЛУШКА: Короткое описание о себе (2-3 предложения) -->
+        <p>
+          Здесь напиши пару слов о себе: чем увлекаешься, что изучаешь, что любишь создавать и о чём мечтаешь. Этот текст легко поменять прямо в коде!
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Смотреть работы 💖</a>
+          <a href="#contacts" class="btn btn-outline">Написать мне</a>
+        </div>
+      </div>
+
+      <div class="avatar-card reveal visible">
+        <div class="avatar-circle">
+          <!-- ✏️ ЗАГЛУШКА: Можешь заменить букву "А" на фото:
+               <img src="my-photo.jpg" alt="Аня"> -->
+          А
+        </div>
+        <!-- ✏️ ЗАГЛУШКА: Имя и подпись -->
+        <h3>Аня [Фамилия]</h3>
+        <span>Город / Ученица / Творческая душа</span>
+
+        <!-- ✏️ ЗАГЛУШКА: 3–4 коротких тега о себе -->
+        <div class="mini-tags">
+          <span class="tag">🎨 Дизайн</span>
+          <span class="tag">💻 Веб-сайты</span>
+          <span class="tag">🌷 Эстетика</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ БЕГУЩАЯ ЛЕНТА ═══ -->
+    <!-- ✏️ ЗАГЛУШКА: Можешь вписать свои слова и интересы -->
+    <div class="ribbon reveal">
+      <div class="ribbon-track">
+        <span>★ КРЕАТИВНОСТЬ</span>
+        <span>★ HTML &amp; CSS</span>
+        <span>★ ВДОХНОВЕНИЕ</span>
+        <span>★ СТИЛЬ И ДИЗАЙН</span>
+        <span>★ НОВЫЕ ПРОЕКТЫ</span>
+        <span>★ КРЕАТИВНОСТЬ</span>
+        <span>★ HTML &amp; CSS</span>
+        <span>★ ВДОХНОВЕНИЕ</span>
+        <span>★ СТИЛЬ И ДИЗАЙН</span>
+        <span>★ НОВЫЕ ПРОЕКТЫ</span>
+      </div>
+    </div>
+
+    <!-- ═══ ОБО МНЕ ═══ -->
+    <section id="about" class="reveal">
+      <div class="section-head">
+        <span class="section-label">Немного истории</span>
+        <h2>Обо мне 🎀</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-box">
+          <!-- ✏️ ЗАГЛУШКА: Расскажи подробнее о себе -->
+          <p style="margin-bottom: 12px;">
+            Привет! Меня зовут Аня. Тут ты можешь рассказать свою историю: в каком классе или группе учишься, какие предметы или хобби нравятся больше всего и почему тебе интересен мир технологий или творчества.
+          </p>
+          <p style="color: var(--muted);">
+            Ещё один абзац-заглушка: расскажи о своих любимых книгах, музыке, играх, питомцах или цели на этот год.
+          </p>
+        </div>
+
+        <!-- ✏️ ЗАГЛУШКА: 4 мини-факта в цифрах -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-text">Любви к деталям</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">3+</span>
+            <span class="stat-text">Своих проекта</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">∞</span>
+            <span class="stat-text">Крутых идей</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">☕</span>
+            <span class="stat-text">Любимый напиток</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ НАВЫКИ И ИНТЕРЕСЫ ═══ -->
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <span class="section-label">Что я умею</span>
+        <h2>Навыки и увлечения 🌷</h2>
+      </div>
+
+      <div class="skills-grid">
+        <!-- ✏️ ЗАГЛУШКА: Карточка навыка 1 -->
+        <div class="glass-box skill-card">
+          <h3>💻 Создание сайтов</h3>
+          <p>Заглушка: напиши, что изучаешь в HTML, CSS или других инструментах.</p>
+          <div class="progress-bar"><div class="progress-fill" data-width="85%"></div></div>
+        </div>
+
+        <!-- ✏️ ЗАГЛУШКА: Карточка навыка 2 -->
+        <div class="glass-box skill-card">
+          <h3>🎨 Дизайн и цвета</h3>
+          <p>Заглушка: оформление презентаций, рисунки, графика или стиль.</p>
+          <div class="progress-bar"><div class="progress-fill" data-width="90%"></div></div>
+        </div>
+
+        <!-- ✏️ ЗАГЛУШКА: Карточка навыка 3 -->
+        <div class="glass-box skill-card">
+          <h3>✨ Хобби</h3>
+          <p>Заглушка: музыка, танцы, фотография или любое любимое занятие.</p>
+          <div class="progress-bar"><div class="progress-fill" data-width="80%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ ПРОЕКТЫ ═══ -->
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <span class="section-label">Портфолио</span>
+        <h2>Мои проекты 🍓</h2>
+      </div>
+
+      <div class="projects-grid">
+        <!-- ✏️ ЗАГЛУШКА: Проект 1 -->
+        <article class="glass-box project-card">
+          <div>
+            <span class="project-badge">Проект 01</span>
+            <h3>Название первого проекта</h3>
+            <p>Короткое описание-заглушка: что это за работа, как ты её сделала и чем она классная.</p>
+          </div>
+          <a href="#" class="project-link">Подробнее →</a>
+        </article>
+
+        <!-- ✏️ ЗАГЛУШКА: Проект 2 -->
+        <article class="glass-box project-card">
+          <div>
+            <span class="project-badge">Проект 02</span>
+            <h3>Название второго проекта</h3>
+            <p>Здесь может быть твой рисунок, мини-сайт, исследование или школьный проект.</p>
+          </div>
+          <a href="#" class="project-link">Подробнее →</a>
+        </article>
+
+        <!-- ✏️ ЗАГЛУШКА: Проект 3 -->
+        <article class="glass-box project-card">
+          <div>
+            <span class="project-badge">Проект 03</span>
+            <h3>Идея на будущее</h3>
+            <p>Расскажи о проекте, который хочешь создать в ближайшее время!</p>
+          </div>
+          <a href="#" class="project-link">Скоро будет →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══ КОНТАКТЫ ═══ -->
+    <section id="contacts" class="reveal">
+      <div class="glass-box contact-box">
+        <span class="section-label">На связи</span>
+        <h2>Мои контакты 💌</h2>
+        <!-- ✏️ ЗАГЛУШКА: Подпись и ссылки на соцсети -->
+        <p>Если хочешь пообщаться или обсудить совместный проект — пиши сюда!</p>
+        <div class="social-row">
+          <a href="https://t.me/username" target="_blank" rel="noopener" class="btn btn-primary">Telegram (@твой_ник)</a>
+          <a href="https://github.com/username" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          <a href="mailto:example@mail.com" class="btn btn-outline">Email</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <!-- ✏️ ЗАГЛУШКА: Подпись внизу сайта -->
+    Сделано с 💖 Аней • 2026
+  </footer>
+
+  <script>
+    // Анимация появления блоков при прокрутке + заполнение шкал навыков
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('.progress-fill').forEach((bar) => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Лёгкая анимация летающих розовых частиц-искорок на фоне
+    const canvas = document.getElementById('sparklesCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 32; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: 2 + Math.random() * 4,
+        dx: (Math.random() - 0.5) * 0.45,
+        dy: -0.25 - Math.random() * 0.5,
+        alpha: 0.25 + Math.random() * 0.5
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(236, 72, 153, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
